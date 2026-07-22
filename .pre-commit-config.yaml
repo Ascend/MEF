@@ -46,6 +46,10 @@ repos:
           "--skip",
           "*.toml,*.py,*.cpp,*.hpp,*.c,*.h,component/ascend-faultdiag/src/ascend_fd/configuration/kg-config.json,*.crt",
         ]
+        exclude: |
+          (?x)^(
+              Third_Party_Open_Source_Software_Notice
+          )
 
   # pylint：指定 pre-commit/pyproject.toml
   - repo: https://gitcode.com/gh_mirrors/pyl/pylint
@@ -75,6 +79,10 @@ repos:
     hooks:
       - id: typos
         args: ["--force-exclude", "--config", "pre-commit/typos.toml"]
+        exclude: |
+          (?x)^(
+              Third_Party_Open_Source_Software_Notice
+          )
 
   #--------------- C++ 核心检查 ---------------------------------------------
   - repo: https://gitcode.com/pre-commit-clang/mirrors-clang-format
