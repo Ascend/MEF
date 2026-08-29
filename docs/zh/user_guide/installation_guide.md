@@ -869,3 +869,40 @@ MEF Edge支持用户手动导入升级软件包到边缘设备上，进行离线
 
     > [!NOTE]
     > **./run.sh uninstall**不带任何参数，如果命令以 **./run.sh uninstall -xxx**、**./run.sh uninstall --xxx**或 **./run.sh uninstall xxx**形式输入时，该参数会被直接忽略，卸载程序将继续执行。
+
+## 编译流程<a id="编译流程"></a>
+
+以 Ubuntu 20.04 为例，编译依赖要求如下：
+
+| 依赖名称 | 版本建议 | 获取建议 |
+|:--------|:--------|:--------|
+| Golang | 1.24.0 | 建议源码编译安装 |
+| CMake | 3.16.5 及以上 | 建议源码编译安装 |
+
+编译步骤：
+
+```shell
+cd /home/MEF/build
+dos2unix *.sh && chmod +x *.sh
+./build_all.sh
+```
+
+编译完成后，可在 `/home/MEF/output` 目录下获取软件包。AArch64 架构下编译 MEF Center 和 MEF Edge 软件包，x86_64 架构下仅编译 MEF Center 软件包。
+
+## 测试用例<a id="测试用例"></a>
+
+各模块测试用例可分别执行（需在 x86_64 架构下运行）：
+
+```shell
+# common-utils 模块
+cd /home/MEF/src/common-utils/build && bash test.sh
+
+# device-plugin 模块
+cd /home/MEF/src/device-plugin/build && bash test.sh
+
+# mef-center 模块
+cd /home/MEF/src/mef-center/build && bash test.sh
+
+# mef-edge 模块
+cd /home/MEF/src/mef-edge/build && bash prepare_dependency.sh && bash test.sh MEF_Edge_SDK
+```
