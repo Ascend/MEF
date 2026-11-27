@@ -30,7 +30,7 @@
 
 #### 运行测试
 
-在提交代码前，请确保所有测试通过，测试用例执行方法详见：[测试用例](README.md#测试用例)
+在提交代码前，请确保所有测试通过，测试用例执行方法详见：[测试用例](https://gitcode.com/Ascend/MEF/blob/master/docs/zh/user_guide/installation_guide.md#测试用例)
 
 #### 添加测试
 
@@ -134,7 +134,7 @@
 
 ## 许可证
 
-通过向本项目贡献代码，您同意您的贡献将按照项目的许可证进行授权，详见[LICENSE](LICENSE.md)文件。
+通过向本项目贡献代码，您同意您的贡献将按照项目的许可证进行授权，详见[LICENSE](https://gitcode.com/Ascend/MEF/blob/master/LICENSE.md)文件。
 
 ## 致谢
 
